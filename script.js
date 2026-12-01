@@ -142,50 +142,24 @@ fadeEls.forEach((el) => {
 });
 
 // ===========================
-// RESUME DOWNLOAD (placeholder)
+// RESUME SWARM REBUILD EFFECT
 // ===========================
-function handleResumeClick(e) {
-  e.preventDefault();
-  // Create a simple text resume for demo
-  const resumeContent = `CHANDRASHEKHAR B
-Pavagada, Tumkur, Karnataka, India
-+91 9141172963 | chandrashekharb200258700101@gmail.com
-GitHub: github.com/chanrashekharb989
-LinkedIn: linkedin.com/in/chandrashekharb369
+const resumeCards = document.querySelectorAll('.resume-swarm-card');
+if ('IntersectionObserver' in window && resumeCards.length) {
+  document.body.classList.add('swarm-enabled');
+  const resumeObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-built');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
 
-PROFESSIONAL SUMMARY
-Detail-oriented and passionate Data Science postgraduate with strong foundations in mathematics, statistics, and programming.
-
-EDUCATION
-M.Sc. in Data Science – Tumkur University (Expected 2025)
-B.Sc. PMCs – Government First Grade College, Pavagada (2020-2024, 70%)
-
-SKILLS
-Languages: Python, C, Java, SQL, HTML, CSS, JavaScript
-Libraries: Pandas, NumPy, Scikit-learn, TensorFlow, PyTorch, OpenCV, BeautifulSoup, Streamlit
-Databases: MySQL, SQLite
-Visualization: Matplotlib, Seaborn, Power BI, Excel
-
-PROJECTS
-- Stock Price Prediction (Python, NLP, Sentiment Analysis)
-- Online Voting System (HTML, CSS, JS, MySQL, PHP)
-- Data Cleaning Tool (Python, Streamlit, Pandas)
-- Exam Evaluation Portal (Python, PHP, MySQL, AI)
-
-INTERNSHIP
-Deloitte Virtual Internship – Data Analysis`;
-
-  const blob = new Blob([resumeContent], { type: 'text/plain' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'Chandrashekhar_B_Resume.txt';
-  a.click();
-  URL.revokeObjectURL(url);
+  resumeCards.forEach((card) => resumeObserver.observe(card));
 }
 
-document.getElementById('resumeBtn')?.addEventListener('click', handleResumeClick);
-document.getElementById('resumeBtnHero')?.addEventListener('click', handleResumeClick);
+document.getElementById('resumePrintBtn')?.addEventListener('click', () => window.print());
 
 // ===========================
 // AVATAR FALLBACK (if no image)
