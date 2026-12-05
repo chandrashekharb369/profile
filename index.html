@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8">
-  <title>Chandrashekhar B  Data Science &amp; Applied AI</title>
+  <title>Chandrashekhar B Data Science &amp; Applied AI</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f3f7fe">
   <meta name="description"
@@ -56,9 +56,7 @@
       margin: 0;
       position: relative;
       overflow-x: clip;
-      background: radial-gradient(ellipse 60% 45% at 86% 4%, rgba(132, 176, 255, .24), transparent 65%),
-        radial-gradient(ellipse 50% 40% at 8% 36%, rgba(128, 224, 198, .2), transparent 65%),
-        radial-gradient(ellipse 55% 40% at 88% 68%, rgba(162, 192, 255, .18), transparent 65%), var(--bg);
+      background: var(--bg);
       color: var(--ink);
       font: 16.5px/1.62 "DM Sans", system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -260,6 +258,49 @@
     }
 
     [data-px] {
+      will-change: transform;
+      transform-style: preserve-3d
+    }
+
+    /* Continuous Shared Background Depth Stage */
+    .page-ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden
+    }
+
+    .pa-mesh {
+      position: absolute;
+      inset: -16% -10% -55%;
+      will-change: transform;
+      background: radial-gradient(ellipse 54% 26% at 84% 8%, rgba(114, 168, 255, .32), transparent 66%),
+        radial-gradient(ellipse 46% 24% at 10% 24%, rgba(92, 214, 180, .25), transparent 66%),
+        radial-gradient(ellipse 52% 26% at 86% 44%, rgba(132, 176, 255, .28), transparent 66%),
+        radial-gradient(ellipse 48% 24% at 14% 64%, rgba(86, 208, 176, .24), transparent 66%),
+        radial-gradient(ellipse 58% 28% at 78% 84%, rgba(114, 168, 255, .26), transparent 66%),
+        radial-gradient(ellipse 46% 22% at 24% 96%, rgba(92, 214, 180, .20), transparent 68%)
+    }
+
+    .pa-grid {
+      position: absolute;
+      inset: -32% -8%;
+      will-change: transform;
+      background-image: linear-gradient(to right, rgba(47, 102, 208, .062) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(47, 102, 208, .062) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 92% 88% at 50% 48%, #000 34%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 48%, #000 34%, transparent 100%)
+    }
+
+    .pa-curves {
+      position: absolute;
+      top: -16vh;
+      left: -4%;
+      width: 108%;
+      height: 185vh;
+      opacity: .76;
       will-change: transform
     }
 
@@ -279,61 +320,43 @@
     .hero-bg {
       position: absolute;
       inset: 0;
-      z-index: -2;
+      z-index: -1;
       pointer-events: none;
       overflow: clip
-    }
-
-    .hero-bg-grid {
-      position: absolute;
-      inset: -12% -6%;
-      background-image: linear-gradient(to right, rgba(47, 102, 208, .06) 1px, transparent 1px), linear-gradient(to bottom, rgba(47, 102, 208, .06) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse 78% 72% at 54% 46%, #000 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 78% 72% at 54% 46%, #000 35%, transparent 100%)
-    }
-
-    .hero-aurora {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(48px);
-      opacity: .72
-    }
-
-    .hero-aurora-1 {
-      top: -10%;
-      right: 4%;
-      width: clamp(280px, 40vw, 560px);
-      aspect-ratio: 1;
-      background: radial-gradient(circle, rgba(114, 168, 255, .36), transparent 68%)
-    }
-
-    .hero-aurora-2 {
-      bottom: -18%;
-      left: -6%;
-      width: clamp(240px, 34vw, 460px);
-      aspect-ratio: 1;
-      background: radial-gradient(circle, rgba(98, 214, 182, .26), transparent 68%)
-    }
-
-    .hero-contours {
-      position: absolute;
-      inset: -6% -4%;
-      width: 108%;
-      height: 112%;
-      opacity: .55
     }
 
     .hero-watermark {
       position: absolute;
       right: 3%;
-      bottom: 1%;
+      bottom: 2%;
       font-family: "Instrument Serif", Georgia, serif;
       font-size: clamp(115px, 18vw, 250px);
       line-height: .84;
       letter-spacing: -.05em;
-      color: rgba(47, 102, 208, .055);
+      color: rgba(47, 102, 208, .085);
       user-select: none
+    }
+
+    .hero-dots {
+      position: absolute;
+      top: 10%;
+      left: 3%;
+      width: clamp(180px, 24vw, 310px);
+      height: clamp(180px, 24vw, 310px);
+      background-image: radial-gradient(rgba(47, 102, 208, .24) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      mask-image: radial-gradient(circle, #000 35%, transparent 72%);
+      -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 72%);
+      opacity: .68
+    }
+
+    .hero-ring {
+      position: absolute;
+      left: 44%;
+      top: 6%;
+      width: clamp(220px, 26vw, 340px);
+      height: clamp(220px, 26vw, 340px);
+      opacity: .64
     }
 
     .hero {
@@ -400,61 +423,12 @@
       line-height: 1.62
     }
 
-    /* Hero Impact Metrics */
-    .hero-metrics {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 22px
-    }
-
-    .metric-pill {
-      position: relative;
-      padding: 11px 12px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, .76);
-      border: 1px solid var(--line);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 8px 20px rgba(24, 48, 92, .04);
-      transition: transform .22s cubic-bezier(.2, .8, .2, 1), border-color .2s ease, box-shadow .2s ease
-    }
-
-    .metric-pill::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity .22s ease;
-      background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), rgba(47, 102, 208, .12), transparent 72%)
-    }
-
-    .metric-pill:hover::before {
-      opacity: 1
-    }
-
-    .metric-pill:hover {
-      transform: perspective(600px) translateY(-4px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-      border-color: color-mix(in srgb, var(--sky) 45%, var(--line));
-      box-shadow: 0 14px 28px rgba(28, 52, 98, .09)
-    }
-
     .metric-val {
       display: block;
       font-family: "Instrument Serif", Georgia, serif;
       font-size: clamp(24px, 2.4vw, 30px);
       line-height: 1;
       color: var(--ink)
-    }
-
-    .metric-lbl {
-      display: block;
-      margin-top: 4px;
-      font: 600 10.5px/1.2 "JetBrains Mono", ui-monospace, monospace;
-      color: var(--mute);
-      text-transform: uppercase;
-      letter-spacing: .04em
     }
 
     .row {
@@ -647,126 +621,83 @@
       filter: drop-shadow(0 32px 46px rgba(15, 30, 62, .28));
     }
 
-    .hv-card-dark {
-      right: -2%;
-      bottom: -1%;
+    .hv-cgpa-dock {
+      left: 4%;
+      right: 2%;
+      bottom: 1%;
       z-index: 5;
-      width: min(50%, 206px);
-      padding: 13px 15px;
-      border-radius: 20px;
-      background: linear-gradient(155deg, #101c35, #182a4e 70%, #12293e);
-      border: 1px solid rgba(143, 179, 248, .28);
-      box-shadow: 0 24px 54px rgba(13, 25, 48, .26), inset 0 1px 0 rgba(255, 255, 255, .14);
-      color: var(--dark-ink);
-    }
-
-    .hv-meta {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-      font: 600 9.5px/1 "JetBrains Mono", ui-monospace, monospace;
-      letter-spacing: .06em;
-      color: #8fb3f8
+      justify-content: center;
+      pointer-events: none
     }
 
-    .hv-dot-live {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #38d39f;
-      box-shadow: 0 0 0 4px rgba(56, 211, 159, .18);
+    .hv-cgpa-card {
+      pointer-events: auto;
+      position: relative;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .86);
+      border: 1px solid rgba(47, 102, 208, .22);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 20px 46px rgba(24, 48, 96, .14), inset 0 1px 0 rgba(255, 255, 255, .95);
+      transition: transform .24s cubic-bezier(.2, .8, .2, 1), border-color .22s ease, box-shadow .22s ease
+    }
+
+    .hv-cgpa-card>.f {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      padding: 11px 18px
+    }
+
+    .hv-cgpa-card:hover {
+      transform: perspective(650px) translateY(-4px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      border-color: color-mix(in srgb, var(--sky) 48%, var(--line));
+      box-shadow: 0 26px 56px rgba(24, 48, 96, .18)
+    }
+
+    .hv-cgpa-num {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      white-space: nowrap
+    }
+
+    .hv-cgpa-num .metric-val {
+      font-size: clamp(26px, 2.7vw, 33px);
+      line-height: 1
+    }
+
+    .hv-cgpa-scale {
+      font: 700 12px/1 "JetBrains Mono", ui-monospace, monospace;
+      color: var(--mint)
+    }
+
+    .hv-cgpa-sep {
+      width: 1px;
+      height: 28px;
+      background: var(--line);
       flex-shrink: 0
     }
 
-    .hv-chart {
-      display: block;
-      width: 100%;
-      height: 60px;
-      border-radius: 10px;
-      background: rgba(9, 17, 32, .56);
-      border: 1px solid rgba(143, 179, 248, .14)
-    }
-
-    .hv-card-foot {
-      margin-top: 8px;
+    .hv-cgpa-info {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      font-size: 10.5px;
-      color: var(--dark-mute)
+      flex-direction: column;
+      gap: 2px;
+      text-align: left
     }
 
-    .hv-card-foot strong {
-      color: #fff;
-      font-weight: 600;
-      white-space: nowrap
-    }
-
-    .hv-card-light {
-      left: -3%;
-      bottom: 6%;
-      z-index: 4;
-      width: min(53%, 218px);
-      padding: 12px 14px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, .9);
-      border: 1px solid rgba(255, 255, 255, .98);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 22px 50px rgba(32, 60, 114, .14), inset 0 1px 0 #fff;
-    }
-
-    .hv-card-light .hv-meta {
-      color: var(--sky);
-      margin-bottom: 8px
-    }
-
-    .hv-pipeline {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      font: 600 10px/1.2 "DM Sans", sans-serif;
+    .hv-cgpa-info strong {
+      font: 700 11px/1.2 "JetBrains Mono", ui-monospace, monospace;
+      letter-spacing: .04em;
+      text-transform: uppercase;
       color: var(--ink)
     }
 
-    .hv-node {
-      padding: 5px 6px;
-      border-radius: 8px;
-      background: var(--sky2);
-      border: 1px solid color-mix(in srgb, var(--sky) 18%, transparent);
-      color: var(--sky);
-      white-space: nowrap
-    }
-
-    .hv-node.is-active {
-      background: var(--ink);
-      color: #fff;
-      border-color: transparent
-    }
-
-    .hv-chip {
-      top: 3%;
-      left: -2%;
-      z-index: 4;
-      padding: 9px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, .94);
-      border: 1px solid var(--line);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 14px 32px rgba(34, 64, 120, .12);
-      font: 600 12px/1.2 "JetBrains Mono", ui-monospace, monospace;
-      color: var(--ink);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .hv-chip b {
-      color: var(--mint)
+    .hv-cgpa-info span {
+      font-size: 12px;
+      line-height: 1.2;
+      color: var(--mute)
     }
 
     .hv-chip-forecast {
@@ -855,7 +786,22 @@
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      width: 100%
+      width: 100%;
+      position: relative;
+      z-index: 1
+    }
+
+    .kinetic-glow {
+      position: absolute;
+      top: -40px;
+      left: 15%;
+      width: 70%;
+      height: 180px;
+      background: radial-gradient(ellipse at 32% 50%, rgba(56, 211, 159, .18), transparent 46%),
+        radial-gradient(ellipse at 68% 50%, rgba(79, 136, 248, .24), transparent 46%);
+      filter: blur(26px);
+      pointer-events: none;
+      z-index: 0
     }
 
     .kinetic-band::before,
@@ -920,6 +866,7 @@
     /* Sections */
     .band-section {
       position: relative;
+      z-index: 0;
       overflow: clip;
       padding-block: clamp(76px, 9vw, 120px)
     }
@@ -938,15 +885,64 @@
       font-family: "Instrument Serif", Georgia, serif;
       font-size: clamp(115px, 17vw, 220px);
       line-height: .82;
-      color: rgba(47, 102, 208, .055);
+      color: rgba(47, 102, 208, .085);
       user-select: none
     }
 
-    .sec-orb {
+    .sec-ring {
       position: absolute;
-      border-radius: 50%;
-      filter: blur(50px);
-      opacity: .65
+      right: -70px;
+      bottom: 14%;
+      width: 340px;
+      height: 340px;
+      opacity: .76
+    }
+
+    .sec-ring-left {
+      position: absolute;
+      left: -86px;
+      top: 34%;
+      width: 300px;
+      height: 300px;
+      opacity: .72
+    }
+
+    .edu-ring {
+      position: absolute;
+      left: -90px;
+      top: 12%;
+      width: 300px;
+      height: 300px;
+      opacity: .76
+    }
+
+    .edu-ring-right {
+      position: absolute;
+      right: -76px;
+      bottom: 10%;
+      width: 280px;
+      height: 280px;
+      opacity: .72
+    }
+
+    .px-glyph {
+      position: absolute;
+      font: 600 12px/1 "JetBrains Mono", ui-monospace, monospace;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(47, 102, 208, .38);
+      border: 1px solid rgba(47, 102, 208, .2);
+      background: rgba(255, 255, 255, .36);
+      padding: 7px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      user-select: none
+    }
+
+    .px-glyph-dark {
+      color: rgba(143, 179, 248, .55);
+      border-color: rgba(143, 179, 248, .28);
+      background: rgba(20, 36, 68, .42)
     }
 
     .sec-top {
@@ -988,7 +984,9 @@
       padding: 8px 15px;
       border-radius: 999px;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, .78);
+      background: rgba(255, 255, 255, .48);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       color: var(--mute);
       font-size: 13.5px;
       font-weight: 600;
@@ -1014,13 +1012,13 @@
       position: relative;
       overflow: visible;
       padding: clamp(22px, 3vw, 30px);
-      border: 1px solid var(--line);
+      border: 1px solid rgba(47, 102, 208, .22);
       border-radius: 22px;
-      background: var(--card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 14px 36px rgba(28, 52, 98, .05);
-      transition: transform .34s cubic-bezier(.2, .8, .2, 1), border-color .32s ease, box-shadow .34s ease;
+      background: rgba(255, 255, 255, .44);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 14px 36px rgba(28, 52, 98, .06), inset 0 1px 0 rgba(255, 255, 255, .74);
+      transition: transform .34s cubic-bezier(.2, .8, .2, 1), background-color .32s ease, border-color .32s ease, box-shadow .34s ease;
     }
 
     .card::before {
@@ -1041,12 +1039,13 @@
     .card:hover,
     .card:focus-within {
       transform: perspective(1000px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-      border-color: color-mix(in srgb, var(--sky) 48%, var(--line));
-      box-shadow: 0 24px 52px rgba(28, 52, 98, .11)
+      background: rgba(255, 255, 255, .64);
+      border-color: color-mix(in srgb, var(--sky) 52%, var(--line));
+      box-shadow: 0 24px 52px rgba(28, 52, 98, .12)
     }
 
     .card p {
-      color: var(--mute);
+      color: #3d4d6b;
       margin-bottom: 14px;
       font-size: 15.5px;
       transition: color .22s ease
@@ -1124,8 +1123,10 @@
       align-items: center;
       padding: clamp(26px, 4vw, 40px);
       margin-bottom: 24px;
-      background: linear-gradient(135deg, #0d182e, #152546 56%, #102a3d);
-      border-color: var(--dark-line);
+      background: linear-gradient(135deg, rgba(13, 24, 46, .74), rgba(21, 37, 70, .70) 56%, rgba(16, 42, 61, .74));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-color: rgba(143, 179, 248, .28);
       color: var(--dark-ink);
       box-shadow: 0 28px 64px rgba(12, 22, 44, .18);
     }
@@ -1135,7 +1136,8 @@
     }
 
     .card.wide.card-flagship:hover {
-      border-color: rgba(110, 162, 255, .45);
+      background: linear-gradient(135deg, rgba(13, 24, 46, .84), rgba(21, 37, 70, .80) 56%, rgba(16, 42, 61, .84));
+      border-color: rgba(110, 162, 255, .48);
       box-shadow: 0 34px 74px rgba(12, 22, 44, .24)
     }
 
@@ -1296,7 +1298,7 @@
     .work-masonry {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
+      gap: 26px;
       align-items: start
     }
 
@@ -1309,23 +1311,14 @@
     }
 
     .project-slot.is-staggered {
-      margin-top: 26px
+      margin-top: 32px
     }
 
     /* Skills Section */
     .skills-band {
-      background: linear-gradient(180deg, rgba(230, 239, 255, .56), rgba(243, 247, 254, .92) 85%);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line)
-    }
-
-    .skills-grid-pattern {
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(47, 102, 208, .14) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent);
-      -webkit-mask-image: linear-gradient(180deg, transparent, #000 20%, #000 80%, transparent)
+      background: linear-gradient(180deg, rgba(230, 239, 255, .14), rgba(243, 247, 254, .06) 50%, rgba(230, 239, 255, .14));
+      border-top: 1px solid rgba(47, 102, 208, .12);
+      border-bottom: 1px solid rgba(47, 102, 208, .12)
     }
 
     .skills-ring {
@@ -1334,7 +1327,25 @@
       bottom: -40px;
       width: 320px;
       height: 320px;
-      opacity: .45
+      opacity: .76
+    }
+
+    .skills-ring-2 {
+      position: absolute;
+      right: -70px;
+      top: 140px;
+      width: 260px;
+      height: 260px;
+      opacity: .72
+    }
+
+    .skills-constellation {
+      position: absolute;
+      left: 14%;
+      top: 22%;
+      width: 360px;
+      height: 220px;
+      opacity: .74
     }
 
     .skills-controls {
@@ -1350,7 +1361,9 @@
       padding: 9px 14px;
       border-radius: 999px;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, .88);
+      background: rgba(255, 255, 255, .52);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       color: var(--ink);
       font-size: 13.5px;
       min-width: min(100%, 260px);
@@ -1365,12 +1378,24 @@
 
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 18px
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 20px;
+      align-items: stretch
+    }
+
+    .skill-slot {
+      display: flex;
+      flex-direction: row
+    }
+
+    .skill-slot.is-hidden {
+      display: none
     }
 
     .skill-card {
-      padding: 22px 24px
+      padding: 22px 24px;
+      flex: 1;
+      height: 100%
     }
 
     .skill-card.is-hidden {
@@ -1390,6 +1415,11 @@
       font-size: 18px
     }
 
+    .skill-badge-px {
+      display: inline-flex;
+      flex-shrink: 0
+    }
+
     .skill-badge {
       padding: 3px 9px;
       border-radius: 999px;
@@ -1407,6 +1437,27 @@
 
     .tags li.is-dim {
       opacity: .32
+    }
+
+    .skill-card .tags {
+      gap: .5rem
+    }
+
+    .skill-card .tags li {
+      padding: .3rem .65rem;
+      border: 1px solid color-mix(in srgb, var(--sky) 20%, transparent);
+      border-radius: 4px;
+      background: var(--sky2);
+      color: var(--sky);
+      font: 400 .75rem/1.4 "JetBrains Mono", ui-monospace, monospace;
+      transition: background-color .2s ease, color .2s ease, opacity .2s ease, transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .2s ease
+    }
+
+    .skill-card .tags li:hover,
+    .skill-card .tags li.is-match {
+      border-color: var(--sky);
+      background: var(--sky);
+      color: #fff
     }
 
     /* Education Timeline */
@@ -1500,13 +1551,17 @@
     /* Midnight Contact Horizon + Emoji Action Dock */
     .foot-horizon {
       position: relative;
+      z-index: 0;
       overflow: clip;
       margin-top: 24px;
       padding-top: clamp(80px, 10vw, 126px);
       padding-bottom: calc(clamp(54px, 7vw, 84px) + var(--safe-b));
       border-radius: 36px 36px 0 0;
-      background: radial-gradient(ellipse 65% 55% at 84% 12%, rgba(58, 118, 232, .26), transparent 65%),
-        radial-gradient(ellipse 55% 45% at 14% 80%, rgba(36, 162, 120, .18), transparent 65%), linear-gradient(180deg, #0c1527, #09101f);
+      background: radial-gradient(ellipse 68% 52% at 82% 14%, rgba(58, 118, 232, .22), transparent 65%),
+        radial-gradient(ellipse 56% 44% at 14% 82%, rgba(36, 162, 120, .16), transparent 65%),
+        linear-gradient(180deg, rgba(12, 21, 39, .86), rgba(9, 16, 31, .97) 26%, #09101f);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       color: var(--dark-ink);
     }
 
@@ -1521,29 +1576,24 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      opacity: .45
+      opacity: .78
     }
 
-    .foot-orb-1 {
+    .foot-ring {
       position: absolute;
-      top: -60px;
-      right: 12%;
+      left: -70px;
+      top: 14%;
       width: 320px;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(79, 136, 248, .34), transparent 66%);
-      filter: blur(42px)
+      height: 320px;
+      opacity: .72
     }
 
-    .foot-orb-2 {
+    .foot-stars {
       position: absolute;
-      bottom: -40px;
-      left: 6%;
-      width: 260px;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(56, 211, 159, .24), transparent 66%);
-      filter: blur(40px)
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: .84
     }
 
     .foot-watermark {
@@ -1553,7 +1603,7 @@
       font-family: "Instrument Serif", Georgia, serif;
       font-size: clamp(115px, 17vw, 220px);
       line-height: .85;
-      color: rgba(143, 179, 248, .06);
+      color: rgba(143, 179, 248, .125);
       user-select: none
     }
 
@@ -1585,8 +1635,18 @@
     .emoji-dock {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
+      gap: 18px;
       margin-top: 30px
+    }
+
+    .dock-slot {
+      display: flex;
+      flex-direction: column
+    }
+
+    .dock-slot>.emoji-card {
+      flex: 1;
+      height: 100%
     }
 
     .emoji-card {
@@ -1597,8 +1657,10 @@
       gap: 14px;
       padding: 18px 20px;
       border-radius: 20px;
-      background: rgba(255, 255, 255, .07);
-      border: 1px solid rgba(164, 194, 250, .22);
+      background: rgba(255, 255, 255, .045);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(164, 194, 250, .24);
       color: #fff;
       text-decoration: none;
       text-align: left;
@@ -2436,7 +2498,7 @@
     .lab-btn[data-b]>.f,
     .site-nav a[data-b]>.f,
     .role[data-b]>.f,
-    .hv-chip[data-b]>.f {
+    .hv-cgpa-card[data-b]>.f {
       display: inline-flex;
       align-items: center;
       gap: inherit;
@@ -2574,8 +2636,7 @@
       }
 
       .card-flagship [data-b][data-s="rough"]>.f::before,
-      .foot-horizon [data-b][data-s="rough"]>.f::before,
-      .hv-card-dark [data-b][data-s="rough"]>.f::before {
+      .foot-horizon [data-b][data-s="rough"]>.f::before {
         background: linear-gradient(rgba(143, 179, 248, .22), rgba(143, 179, 248, .22)) 0 0/46% 16px no-repeat, linear-gradient(rgba(143, 179, 248, .12), rgba(143, 179, 248, .12)) 0 30px/100% 10px no-repeat, rgba(143, 179, 248, .08)
       }
 
@@ -2757,10 +2818,6 @@
         display: none
       }
 
-      .hero-metrics {
-        grid-template-columns: repeat(2, minmax(0, 1fr))
-      }
-
       .wordmark {
         font-size: 11.5px
       }
@@ -2822,33 +2879,23 @@
         right: 3%
       }
 
-      .hv-card-dark {
-        width: 52%;
-        right: 0;
-        padding: 9px 11px
+      .hv-cgpa-dock {
+        left: 3%;
+        right: 3%;
+        bottom: 2%
       }
 
-      .hv-card-light {
-        width: min(58%, 190px);
-        left: 0;
-        bottom: 10%;
-        padding: 9px 10px
+      .hv-cgpa-card>.f {
+        gap: 10px;
+        padding: 9px 13px
       }
 
-      .hv-pipeline {
-        gap: 3px;
-        font-size: 9px
+      .hv-cgpa-info strong {
+        font-size: 10px
       }
 
-      .hv-node {
-        padding: 4px 5px
-      }
-
-      .hv-chip {
-        top: 0;
-        left: 0;
-        font-size: 10px;
-        padding: 6px 10px
+      .hv-cgpa-info span {
+        font-size: 11px
       }
 
       .hv-chip-forecast {
@@ -2888,7 +2935,10 @@
         animation: none
       }
 
-      [data-px] {
+      [data-px],
+      .pa-mesh,
+      .pa-grid,
+      .pa-curves {
         transform: none !important
       }
 
@@ -2914,6 +2964,23 @@
 
 <body>
 
+  <div class="page-ambient" id="page-ambient" aria-hidden="true">
+    <div class="pa-mesh"></div>
+    <div class="pa-grid"></div>
+    <svg class="pa-curves" viewBox="0 0 1440 2400" fill="none" preserveAspectRatio="xMidYMid slice">
+      <path d="M-100 320C220 210 490 430 820 290C1120 160 1320 340 1560 220" stroke="rgba(47,102,208,.18)"
+        stroke-width="1.5" />
+      <path d="M-80 760C240 650 540 850 860 710C1140 585 1330 740 1560 640" stroke="rgba(36,162,120,.18)"
+        stroke-width="1.4" stroke-dasharray="6 8" />
+      <path d="M-90 1240C210 1120 500 1320 820 1180C1120 1050 1320 1210 1560 1110" stroke="rgba(47,102,208,.16)"
+        stroke-width="1.4" />
+      <path d="M-70 1720C240 1610 530 1790 850 1660C1140 1540 1340 1680 1560 1590" stroke="rgba(36,162,120,.16)"
+        stroke-width="1.4" stroke-dasharray="5 7" />
+      <path d="M-80 2140C240 2020 560 2190 880 2060C1160 1940 1340 2090 1560 1990" stroke="rgba(47,102,208,.14)"
+        stroke-width="1.3" />
+    </svg>
+  </div>
+
   <header class="site-header-wrap">
     <div class="site-header">
       <div class="header-left">
@@ -2937,50 +3004,25 @@
 
   <section class="hero-stage" id="top">
     <div class="hero-bg" aria-hidden="true">
-      <div class="hero-bg-grid" data-px data-px-y="72" data-px-anchor="top"></div>
-      <div class="hero-aurora hero-aurora-1" data-px data-px-y="-90" data-px-anchor="top"></div>
-      <div class="hero-aurora hero-aurora-2" data-px data-px-y="110" data-px-anchor="top"></div>
-      <svg class="hero-contours" viewBox="0 0 1440 820" fill="none" preserveAspectRatio="xMidYMid slice" data-px
-        data-px-y="130" data-px-scale="0.07" data-px-anchor="top">
-        <path d="M-80 610C180 500 410 700 710 560C1010 420 1190 240 1520 310" stroke="rgba(47,102,208,0.14)"
-          stroke-width="1.5" />
-        <path d="M-60 660C210 555 440 740 750 595C1050 450 1240 295 1530 365" stroke="rgba(47,102,208,0.1)"
-          stroke-width="1.2" />
-        <path d="M-40 710C260 610 480 780 790 630C1100 480 1280 350 1540 420" stroke="rgba(36,162,120,0.12)"
-          stroke-width="1.2" />
-        <path d="M120 120C340 200 540 60 820 150C1080 235 1290 80 1520 140" stroke="rgba(47,102,208,0.09)"
-          stroke-width="1.2" stroke-dasharray="6 8" />
+      <div class="hero-dots" data-px data-px-tier="mid" data-px-y="76" data-px-x="-18" data-px-mouse="16"
+        data-px-anchor="top"></div>
+      <svg class="hero-ring" viewBox="0 0 320 320" fill="none" data-px data-px-tier="mid" data-px-y="-76" data-px-x="18"
+        data-px-rotate="-40" data-px-mouse="-16" data-px-anchor="top">
+        <circle cx="160" cy="160" r="144" stroke="rgba(47,102,208,0.2)" stroke-width="1.1" stroke-dasharray="5 8" />
+        <circle cx="160" cy="160" r="102" stroke="rgba(36,162,120,0.22)" stroke-width="1.1" />
       </svg>
-      <span class="hero-watermark" data-px data-px-y="150" data-px-x="-42" data-px-anchor="top">DS//AI</span>
+      <span class="hero-watermark" data-px data-px-tier="far" data-px-y="130" data-px-x="-42" data-px-scale="0.08"
+        data-px-mouse="8" data-px-anchor="top">DS//AI</span>
     </div>
 
     <div class="hero">
-      <div class="hero-copy" data-px data-px-y="-26" data-px-anchor="top">
+      <div class="hero-copy" data-px data-px-tier="near" data-px-y="-24" data-px-anchor="top">
         <p class="role" data-b data-j='<Role>Data Science · Applied AI · Analytics</Role>'><span class="f">Data Science
             · Applied AI · Analytics</span></p>
         <h1 data-b data-j='<Hero.Name>Chandrashekhar B</Hero.Name>'><span class="f">Chandrashekhar B</span></h1>
         <p class="lede" data-b data-j="<Hero.Lede />"><span class="f">M.Sc. Data Science postgraduate with a foundation
             in Physics, Mathematics &amp; Computer Science, based in Pavagada, Karnataka. I bring a maths-first
             analytical approach to statistical modelling, anomaly detection, forecasting, and applied AI.</span></p>
-
-        <div class="hero-metrics">
-          <div class="metric-pill" data-b data-j='<Metric label="CGPA" />'>
-            <div class="f"><span class="metric-val" data-count="8.59" data-dec="2">8.59</span><span
-                class="metric-lbl">M.Sc. CGPA / 10</span></div>
-          </div>
-          <div class="metric-pill" data-b data-j='<Metric label="MAPE" />'>
-            <div class="f"><span class="metric-val" data-count="33.33" data-dec="2" data-suffix="%">33.33%</span><span
-                class="metric-lbl">MAPE Reduction</span></div>
-          </div>
-          <div class="metric-pill" data-b data-j='<Metric label="Accuracy" />'>
-            <div class="f"><span class="metric-val" data-count="13.33" data-dec="2" data-suffix="%">13.33%</span><span
-                class="metric-lbl">Stock Acc. Lift</span></div>
-          </div>
-          <div class="metric-pill" data-b data-j='<Metric label="Eval" />'>
-            <div class="f"><span class="metric-val" data-count="50" data-dec="0">50</span><span class="metric-lbl">RAG
-                Eval Queries</span></div>
-          </div>
-        </div>
 
         <div class="row">
           <a class="btn" href="#work" data-b data-j='<Button variant="primary">Explore my work</Button>'><span
@@ -3007,8 +3049,8 @@
       </div>
 
       <div class="hero-visual">
-        <div class="hv-layer hv-orbit" aria-hidden="true" data-px data-px-y="54" data-px-rotate="24" data-px-mouse="-12"
-          data-px-anchor="top">
+        <div class="hv-layer hv-orbit" aria-hidden="true" data-px data-px-tier="mid" data-px-y="72" data-px-rotate="44"
+          data-px-mouse="-16" data-px-anchor="top">
           <svg viewBox="0 0 400 400" fill="none">
             <circle cx="200" cy="200" r="180" stroke="rgba(47,102,208,0.18)" stroke-width="1" stroke-dasharray="6 7" />
             <circle cx="200" cy="200" r="136" stroke="rgba(47,102,208,0.14)" stroke-width="1" />
@@ -3018,8 +3060,9 @@
           </svg>
         </div>
 
-        <div class="hv-layer hv-plinth" aria-hidden="true" data-px data-px-y="20" data-px-mouse="-10"
-          data-px-anchor="top" data-b data-notext data-j='<Editorial.Arch />'>
+        <div class="hv-layer hv-plinth" aria-hidden="true" data-px data-px-tier="near" data-px-y="18"
+          data-px-mouse="-10" data-px-scale="-0.015" data-px-anchor="top" data-b data-notext
+          data-j='<Editorial.Arch />'>
           <div class="f">
             <div class="hv-plinth-inner">
               <span class="hv-edition">VOL. 26 // DATA &amp; APPLIED AI</span>
@@ -3027,7 +3070,8 @@
           </div>
         </div>
 
-        <div class="hv-layer hv-portrait-wrap" data-px data-px-y="-24" data-px-mouse="16" data-px-anchor="top">
+        <div class="hv-layer hv-portrait-wrap" data-px data-px-tier="near" data-px-y="-26" data-px-mouse="14"
+          data-px-anchor="top">
           <figure class="hv-portrait-frame" data-b data-notext data-j='<Hero.Portrait src="image.png" />'>
             <div class="f">
               <div class="hv-cutout-viewport">
@@ -3038,68 +3082,33 @@
           </figure>
         </div>
 
-        <div class="hv-layer hv-orb hv-orb-2" aria-hidden="true" data-px data-px-y="-44" data-px-mouse="16"
-          data-px-anchor="top"></div>
-        <div class="hv-layer hv-orb hv-orb-3" aria-hidden="true" data-px data-px-y="94" data-px-mouse="-24"
-          data-px-anchor="top"></div>
-
-        <div class="hv-layer hv-card-dark" aria-hidden="true" data-px data-px-y="-48" data-px-mouse="18"
-          data-px-anchor="top" data-b data-j='<Widget.AnomalyScore />'>
-          <div class="f">
-            <div class="hv-meta">
-              <span>ISOLATION FOREST</span>
-              <span class="hv-dot-live"></span>
-            </div>
-            <svg class="hv-chart" viewBox="0 0 280 112" fill="none">
-              <path d="M12 88H268M12 58H268M12 28H268" stroke="rgba(143,179,248,0.12)" stroke-width="1" />
-              <path d="M16 82C44 78 68 62 96 68C124 74 140 42 164 46C188 50 202 20 226 26C246 31 258 58 268 64"
-                stroke="#5b95ff" stroke-width="2.4" stroke-linecap="round" />
-              <path d="M16 82C44 78 68 62 96 68C124 74 140 42 164 46C188 50 202 20 226 26C246 31 258 58 268 64V104H16Z"
-                fill="url(#hv-grad)" opacity="0.35" />
-              <circle cx="164" cy="46" r="4" fill="#5b95ff" />
-              <circle cx="226" cy="26" r="6" fill="#38d39f" fill-opacity="0.28" />
-              <circle cx="226" cy="26" r="3" fill="#38d39f" />
-              <defs>
-                <linearGradient id="hv-grad" x1="142" y1="20" x2="142" y2="104" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#5b95ff" />
-                  <stop offset="1" stop-color="#5b95ff" stop-opacity="0" />
-                </linearGradient>
-              </defs>
-            </svg>
-            <div class="hv-card-foot">
-              <span>CA Suite</span>
-              <strong>s(x,n)=2<sup>−E/c</sup></strong>
-            </div>
+        <div class="hv-layer hv-cgpa-dock" data-px data-px-tier="near" data-px-y="-34" data-px-mouse="16"
+          data-px-anchor="top">
+          <div class="hv-cgpa-card" data-b data-j='<Badge.CGPA value="8.59" />'>
+            <span class="f">
+              <span class="hv-cgpa-num"><span class="metric-val" data-count="8.59" data-dec="2">8.59</span><span
+                  class="hv-cgpa-scale">/10</span></span>
+              <span class="hv-cgpa-sep" aria-hidden="true"></span>
+              <span class="hv-cgpa-info">
+                <strong>M.Sc. CGPA · Data Science</strong>
+                <span>Tumkur University · Aug 2026</span>
+              </span>
+            </span>
           </div>
         </div>
 
-        <div class="hv-layer hv-card-light" aria-hidden="true" data-px data-px-y="36" data-px-mouse="-22"
-          data-px-anchor="top" data-b data-j='<Pipeline.LocalRAG />'>
-          <div class="f">
-            <div class="hv-meta">
-              <span>LOCAL AI AGENT // RAG</span>
-              <span>RTX 3050</span>
-            </div>
-            <div class="hv-pipeline">
-              <span class="hv-node">ChromaDB</span><span>→</span>
-              <span class="hv-node is-active">LangGraph</span><span>→</span>
-              <span class="hv-node">Qwen 3.5</span>
-            </div>
-          </div>
-        </div>
+        <div class="hv-layer hv-orb hv-orb-2" aria-hidden="true" data-px data-px-tier="mid" data-px-y="-68"
+          data-px-mouse="16" data-px-anchor="top"></div>
+        <div class="hv-layer hv-orb hv-orb-3" aria-hidden="true" data-px data-px-tier="mid" data-px-y="88"
+          data-px-mouse="-20" data-px-anchor="top"></div>
 
-        <div class="hv-layer hv-chip" aria-hidden="true" data-px data-px-y="-64" data-px-mouse="24" data-px-anchor="top"
-          data-b data-j='<Badge.Degree />'>
-          <span class="f"><b>●</b> M.Sc. Data Science · 8.59 CGPA</span>
-        </div>
-
-        <div class="hv-layer hv-chip-forecast" aria-hidden="true" data-px data-px-y="48" data-px-mouse="20"
-          data-px-anchor="top" data-b data-j='<Badge.Forecast />'>
+        <div class="hv-layer hv-chip-forecast" aria-hidden="true" data-px data-px-tier="near" data-px-y="36"
+          data-px-x="12" data-px-mouse="16" data-px-anchor="top" data-b data-j='<Badge.Forecast />'>
           <span class="f">MAPE 24% → 16% (−33.33%)</span>
         </div>
 
-        <div class="hv-layer hv-orb hv-orb-1" aria-hidden="true" data-px data-px-y="-76" data-px-mouse="28"
-          data-px-anchor="top"></div>
+        <div class="hv-layer hv-orb hv-orb-1" aria-hidden="true" data-px data-px-tier="mid" data-px-y="-82"
+          data-px-mouse="22" data-px-anchor="top"></div>
       </div>
     </div>
 
@@ -3109,9 +3118,10 @@
   </section>
 
   <div class="kinetic-band" aria-hidden="true">
+    <div class="kinetic-glow" data-px data-px-tier="mid" data-px-x="120" data-px-scale="0.06"></div>
     <div class="kinetic-inner" data-b data-notext data-j='<KineticRibbon tracks={2} />'>
       <div class="f">
-        <div class="kinetic-track kinetic-track-1" data-px data-px-x="-180">
+        <div class="kinetic-track kinetic-track-1" data-px data-px-tier="near" data-px-x="-280" data-px-skew="-1.2">
           <span>Statistical Modelling</span><span class="kinetic-sep">·</span>
           <span>Anomaly Detection</span><span class="kinetic-sep">·</span>
           <span>Demand Forecasting</span><span class="kinetic-sep">·</span>
@@ -3122,7 +3132,7 @@
           <span>Demand Forecasting</span><span class="kinetic-sep">·</span>
           <span>RAG &amp; Local LLMs</span>
         </div>
-        <div class="kinetic-track kinetic-track-2" data-px data-px-x="180">
+        <div class="kinetic-track kinetic-track-2" data-px data-px-tier="near" data-px-x="280" data-px-skew="1.2">
           <span>PYTHON</span><span class="kinetic-sep">/</span>
           <span>PYTORCH</span><span class="kinetic-sep">/</span>
           <span>TENSORFLOW</span><span class="kinetic-sep">/</span>
@@ -3144,15 +3154,31 @@
 
   <section id="work" class="band-section">
     <div class="sec-deco" aria-hidden="true">
-      <span class="sec-watermark" data-px data-px-y="96" data-px-scale="0.06">01</span>
-      <span class="sec-orb"
-        style="top:14%;left:-6%;width:320px;aspect-ratio:1;background:radial-gradient(circle,rgba(120,168,255,.22),transparent 68%)"
-        data-px data-px-y="-72"></span>
+      <span class="sec-watermark" data-px data-px-tier="far" data-px-y="130" data-px-x="-42" data-px-scale="0.08"
+        data-px-mouse="8">01</span>
+      <svg class="sec-ring" viewBox="0 0 340 340" fill="none" data-px data-px-tier="mid" data-px-y="-80"
+        data-px-rotate="44" data-px-mouse="-16">
+        <circle cx="170" cy="170" r="154" stroke="rgba(47,102,208,.28)" stroke-width="1.4" stroke-dasharray="6 8" />
+        <circle cx="170" cy="170" r="108" stroke="rgba(36,162,120,.30)" stroke-width="1.3" />
+        <circle cx="324" cy="170" r="5" fill="#2f66d0" fill-opacity=".55" />
+      </svg>
+      <svg class="sec-ring-left" viewBox="0 0 300 300" fill="none" data-px data-px-tier="mid" data-px-y="80"
+        data-px-rotate="-44" data-px-mouse="16">
+        <circle cx="150" cy="150" r="134" stroke="rgba(36,162,120,.26)" stroke-width="1.3" stroke-dasharray="5 7" />
+        <circle cx="150" cy="150" r="90" stroke="rgba(47,102,208,.24)" stroke-width="1.2" />
+        <circle cx="16" cy="150" r="4.5" fill="#24a278" fill-opacity=".55" />
+      </svg>
+      <span class="px-glyph" style="top:19%;right:14%" data-px data-px-tier="mid" data-px-y="-86" data-px-x="22"
+        data-px-rotate="-8" data-px-mouse="18">Σ E[h(x)] · OUTLIERS</span>
+      <span class="px-glyph" style="top:56%;left:7%" data-px data-px-tier="mid" data-px-y="84" data-px-x="-22"
+        data-px-rotate="8" data-px-mouse="-18">TOP-K // ΔMAPE −33%</span>
+      <span class="px-glyph" style="bottom:14%;right:26%" data-px data-px-tier="mid" data-px-y="-80" data-px-x="20"
+        data-px-rotate="-8" data-px-mouse="18">CHRONO SPLIT · LSTM + XGB</span>
     </div>
 
     <div class="container">
       <div class="sec-top">
-        <div data-px data-px-y="-12">
+        <div data-px data-px-tier="near" data-px-y="-16">
           <div class="sec-kicker" data-b data-j='<Kicker>01</Kicker>'><span class="f">01 // Project Experience</span>
           </div>
           <h2 data-b data-j="<Section.Title>Selected work</Section.Title>"><span class="f">Selected work</span></h2>
@@ -3168,7 +3194,8 @@
       </div>
 
       <!-- Featured Flagship Project -->
-      <div class="project-slot" data-pcat="ml" data-px data-px-y="-16">
+      <div class="project-slot" data-pcat="ml" data-px data-px-tier="near" data-px-y="-18" data-px-scale="0.015"
+        data-px-slot data-px-enter="1">
         <article class="card wide card-flagship" data-reveal>
           <div>
             <div data-b data-j='<Project.Badges />'>
@@ -3200,7 +3227,8 @@
           </div>
           <div class="flagship-visual" aria-hidden="true" data-b data-notext data-j='<Visual.IsolationForest />'>
             <div class="f" style="position:relative">
-              <span class="fv-badge fv-badge-1" data-px data-px-y="-10">ANOMALY ENGINE</span>
+              <span class="fv-badge fv-badge-1" data-px data-px-tier="near" data-px-y="-12" data-px-mouse="8">ANOMALY
+                ENGINE</span>
               <svg viewBox="0 0 340 150" fill="none">
                 <rect x="8" y="10" width="324" height="130" rx="10" stroke="rgba(143,179,248,.16)"
                   stroke-dasharray="4 4" />
@@ -3214,7 +3242,8 @@
                 <circle cx="76" cy="48" r="3" fill="#f59e6c" />
                 <path d="M274 36V128M76 48V128" stroke="rgba(255,255,255,.12)" stroke-dasharray="3 4" />
               </svg>
-              <span class="fv-badge fv-badge-2" data-px data-px-y="10">ISOLATION FOREST</span>
+              <span class="fv-badge fv-badge-2" data-px data-px-tier="near" data-px-y="12" data-px-mouse="-8">ISOLATION
+                FOREST</span>
             </div>
           </div>
         </article>
@@ -3222,9 +3251,11 @@
 
       <!-- Staggered Masonry -->
       <div class="work-masonry" id="work-masonry">
-        <div class="project-slot" data-pcat="ai" data-px data-px-y="-16">
+        <div class="project-slot" data-pcat="ai" data-px data-px-tier="near" data-px-y="-20" data-px-mouse="6"
+          data-px-slot data-px-enter="1">
           <article class="card" data-reveal>
-            <span class="card-index" aria-hidden="true">02</span>
+            <span class="card-index" aria-hidden="true" data-px data-px-tier="near" data-px-y="-10"
+              data-px-mouse="5">02</span>
             <div data-b data-j='<Project.Badges />'>
               <div class="f project-meta-strip">
                 <span class="stat-chip">Qwen 3.5 9B · RTX 3050 4GB</span>
@@ -3255,9 +3286,11 @@
           </article>
         </div>
 
-        <div class="project-slot is-staggered" data-pcat="ml" data-px data-px-y="22">
+        <div class="project-slot is-staggered" data-pcat="ml" data-px data-px-tier="near" data-px-y="24"
+          data-px-mouse="-6" data-px-slot data-px-enter="1">
           <article class="card" data-reveal>
-            <span class="card-index" aria-hidden="true">03</span>
+            <span class="card-index" aria-hidden="true" data-px data-px-tier="near" data-px-y="10"
+              data-px-mouse="-5">03</span>
             <div data-b data-j='<Project.Badges />'>
               <div class="f project-meta-strip">
                 <span class="stat-chip">MAPE: 24% → 16% (−33.33%)</span>
@@ -3287,9 +3320,11 @@
           </article>
         </div>
 
-        <div class="project-slot" data-pcat="ml" data-px data-px-y="-14">
+        <div class="project-slot" data-pcat="ml" data-px data-px-tier="near" data-px-y="-20" data-px-mouse="6"
+          data-px-slot data-px-enter="1">
           <article class="card" data-reveal>
-            <span class="card-index" aria-hidden="true">04</span>
+            <span class="card-index" aria-hidden="true" data-px data-px-tier="near" data-px-y="-10"
+              data-px-mouse="5">04</span>
             <div data-b data-j='<Project.Badges />'>
               <div class="f project-meta-strip">
                 <span class="stat-chip">+13.33% Accuracy Lift</span>
@@ -3319,9 +3354,11 @@
           </article>
         </div>
 
-        <div class="project-slot is-staggered" data-pcat="apps" data-px data-px-y="22">
+        <div class="project-slot is-staggered" data-pcat="apps" data-px data-px-tier="near" data-px-y="24"
+          data-px-mouse="-6" data-px-slot data-px-enter="1">
           <article class="card" data-reveal>
-            <span class="card-index" aria-hidden="true">05</span>
+            <span class="card-index" aria-hidden="true" data-px data-px-tier="near" data-px-y="10"
+              data-px-mouse="-5">05</span>
             <h3 style="padding-right:32px" data-b data-j='<Project.Title>Exam Portal</Project.Title>'><span
                 class="f">Exam Evaluation Management Portal</span></h3>
             <p data-b data-j='<Project.Summary />'><span class="f">A web portal for managing university exam evaluation
@@ -3331,17 +3368,16 @@
               <ul class="f tags">
                 <li>PHP</li>
                 <li>MySQL</li>
-                <li>JavaScript</li>
-                <li>CSS</li>
-    
               </ul>
             </div>
           </article>
         </div>
 
-        <div class="project-slot" data-pcat="apps" data-px data-px-y="-12">
+        <div class="project-slot" data-pcat="apps" data-px data-px-tier="near" data-px-y="-20" data-px-mouse="6"
+          data-px-slot data-px-enter="1">
           <article class="card" data-reveal>
-            <span class="card-index" aria-hidden="true">06</span>
+            <span class="card-index" aria-hidden="true" data-px data-px-tier="near" data-px-y="-10"
+              data-px-mouse="5">06</span>
             <h3 style="padding-right:32px" data-b data-j='<Project.Title>Veterinary Android App</Project.Title>'><span
                 class="f">Veterinary Cattle Health &amp; Insemination App <span class="dot">in progress</span></span>
             </h3>
@@ -3359,9 +3395,11 @@
           </article>
         </div>
 
-        <div class="project-slot is-staggered" data-pcat="ml apps" data-px data-px-y="18">
+        <div class="project-slot is-staggered" data-pcat="ml apps" data-px data-px-tier="near" data-px-y="24"
+          data-px-mouse="-6" data-px-slot data-px-enter="1">
           <article class="card" data-reveal>
-            <span class="card-index" aria-hidden="true">07</span>
+            <span class="card-index" aria-hidden="true" data-px data-px-tier="near" data-px-y="10"
+              data-px-mouse="-5">07</span>
             <h3 style="padding-right:32px" data-b data-j='<Project.Title>Research & Automation</Project.Title>'><span
                 class="f">Research &amp; Automation Work</span></h3>
             <div data-b data-j='<Research.Items />'>
@@ -3379,24 +3417,45 @@
 
   <section id="skills" class="band-section skills-band">
     <div class="sec-deco" aria-hidden="true">
-      <div class="skills-grid-pattern" data-px data-px-y="44"></div>
-      <span class="sec-watermark" data-px data-px-y="90">02</span>
-      <svg class="skills-ring" viewBox="0 0 320 320" fill="none" data-px data-px-y="-72" data-px-rotate="-24">
-        <circle cx="160" cy="160" r="142" stroke="rgba(47,102,208,.2)" stroke-width="1.2" stroke-dasharray="6 8" />
-        <circle cx="160" cy="160" r="98" stroke="rgba(36,162,120,.24)" stroke-width="1.2" />
+      <span class="sec-watermark" data-px data-px-tier="far" data-px-y="130" data-px-x="-42" data-px-scale="0.08"
+        data-px-mouse="8">02</span>
+      <svg class="skills-ring" viewBox="0 0 320 320" fill="none" data-px data-px-tier="mid" data-px-y="-82"
+        data-px-rotate="-46" data-px-mouse="-16">
+        <circle cx="160" cy="160" r="142" stroke="rgba(47,102,208,.30)" stroke-width="1.4" stroke-dasharray="6 8" />
+        <circle cx="160" cy="160" r="98" stroke="rgba(36,162,120,.32)" stroke-width="1.3" />
+        <circle cx="302" cy="160" r="4.5" fill="#2f66d0" fill-opacity=".55" />
       </svg>
+      <svg class="skills-ring-2" viewBox="0 0 260 260" fill="none" data-px data-px-tier="mid" data-px-y="82"
+        data-px-rotate="44" data-px-mouse="16">
+        <circle cx="130" cy="130" r="114" stroke="rgba(47,102,208,.26)" stroke-width="1.3" stroke-dasharray="4 7" />
+        <circle cx="130" cy="130" r="76" stroke="rgba(36,162,120,.28)" stroke-width="1.2" />
+        <circle cx="16" cy="130" r="4" fill="#24a278" fill-opacity=".55" />
+      </svg>
+      <svg class="skills-constellation" viewBox="0 0 360 220" fill="none" data-px data-px-tier="mid" data-px-y="76"
+        data-px-x="20" data-px-mouse="-16">
+        <path d="M26 170L108 82L204 128L318 42M108 82L188 26M204 128L286 178" stroke="rgba(47,102,208,.26)"
+          stroke-width="1.3" stroke-dasharray="4 5" />
+        <circle cx="26" cy="170" r="5" fill="#2f66d0" fill-opacity=".45" />
+        <circle cx="108" cy="82" r="6" fill="#24a278" fill-opacity=".5" />
+        <circle cx="204" cy="128" r="5" fill="#2f66d0" fill-opacity=".45" />
+        <circle cx="318" cy="42" r="6" fill="#24a278" fill-opacity=".5" />
+      </svg>
+      <span class="px-glyph" style="top:16%;left:9%" data-px data-px-tier="mid" data-px-y="-86" data-px-x="-22"
+        data-px-rotate="-8" data-px-mouse="18">TENSORS · VECTORS · DAG</span>
+      <span class="px-glyph" style="bottom:16%;right:11%" data-px data-px-tier="mid" data-px-y="86" data-px-x="22"
+        data-px-rotate="8" data-px-mouse="-18">cos(θ) = A·B / ‖A‖‖B‖</span>
     </div>
 
     <div class="container">
       <div class="sec-top">
-        <div data-px data-px-y="-10">
+        <div data-px data-px-tier="near" data-px-y="-16">
           <div class="sec-kicker" data-b data-j='<Kicker>02</Kicker>'><span class="f">02 // Technical Stack</span></div>
           <h2 data-b data-j="<Section.Title>Technical skills</Section.Title>"><span class="f">Technical skills</span>
           </h2>
         </div>
       </div>
 
-      <div class="skills-controls">
+      <div class="skills-controls" data-px data-px-tier="near" data-px-y="-12">
         <div data-b data-notext data-j='<SkillFilter categories={5} />'>
           <div class="f filter-bar" role="tablist" aria-label="Filter skill categories">
             <button class="filter-btn is-active" type="button" data-sfilter="all">All (10)</button>
@@ -3414,193 +3473,233 @@
       </div>
 
       <div class="skills-grid">
-        <div class="card skill-card" data-scat="ai" data-reveal>
-          <div data-b data-j='<Skill.GenAI />'>
-            <div class="f skill-head">
-              <h3>Artificial Intelligence</h3><span class="skill-badge">GEN AI / RAG</span>
+        <div class="skill-slot" data-px data-px-tier="near" data-px-y="-14" data-px-mouse="6" data-px-slot
+          data-px-enter="1">
+          <div class="card skill-card" data-scat="ai" data-reveal>
+            <div data-b data-j='<Skill.GenAI />'>
+              <div class="f skill-head">
+                <h3>Artificial Intelligence</h3><span class="skill-badge-px" data-px data-px-tier="near" data-px-y="-8"
+                  data-px-mouse="5"><span class="skill-badge">GEN AI / RAG</span></span>
+              </div>
             </div>
-          </div>
-          <div data-b data-j='<Tags count={10} />'>
-            <ul class="f tags">
-              <li>Generative AI</li>
-              <li>LLMs</li>
-              <li>NLP</li>
-              <li>Prompt Engineering</li>
-              <li>RAG</li>
-              <li>LangChain</li>
-              <li>LangGraph</li>
-              <li>AI Agents</li>
-              <li>Ollama</li>
-              <li>FastAPI</li>
-            </ul>
+            <div data-b data-j='<Tags count={10} />'>
+              <ul class="f tags">
+                <li>Generative AI</li>
+                <li>LLMs</li>
+                <li>NLP</li>
+                <li>Prompt Engineering</li>
+                <li>RAG</li>
+                <li>LangChain</li>
+                <li>LangGraph</li>
+                <li>AI Agents</li>
+                <li>Ollama</li>
+                <li>FastAPI</li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <div class="card skill-card" data-scat="ai" data-reveal>
-          <div data-b data-j='<Skill.DeepLearning />'>
-            <div class="f skill-head">
-              <h3>Deep Learning</h3><span class="skill-badge">NEURAL NETS</span>
+        <div class="skill-slot" data-px data-px-tier="near" data-px-y="16" data-px-mouse="-6" data-px-slot
+          data-px-enter="1">
+          <div class="card skill-card" data-scat="ai" data-reveal>
+            <div data-b data-j='<Skill.DeepLearning />'>
+              <div class="f skill-head">
+                <h3>Deep Learning</h3><span class="skill-badge-px" data-px data-px-tier="near" data-px-y="8"
+                  data-px-mouse="-5"><span class="skill-badge">NEURAL NETS</span></span>
+              </div>
             </div>
-          </div>
-          <div data-b data-j='<Tags count={5} />'>
-            <ul class="f tags">
-              <li>CNN</li>
-              <li>RNN</li>
-              <li>LSTM</li>
-              <li>TensorFlow</li>
-              <li>PyTorch</li>
-            </ul>
+            <div data-b data-j='<Tags count={5} />'>
+              <ul class="f tags">
+                <li>CNN</li>
+                <li>RNN</li>
+                <li>LSTM</li>
+                <li>TensorFlow</li>
+                <li>PyTorch</li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <div class="card skill-card" data-scat="data" data-reveal>
-          <div data-b data-j='<Skill.ML />'>
-            <div class="f skill-head">
-              <h3>Machine Learning</h3><span class="skill-badge">MODELLING</span>
+        <div class="skill-slot" data-px data-px-tier="near" data-px-y="-14" data-px-mouse="6" data-px-slot
+          data-px-enter="1">
+          <div class="card skill-card" data-scat="data" data-reveal>
+            <div data-b data-j='<Skill.ML />'>
+              <div class="f skill-head">
+                <h3>Machine Learning</h3><span class="skill-badge-px" data-px data-px-tier="near" data-px-y="-8"
+                  data-px-mouse="5"><span class="skill-badge">MODELLING</span></span>
+              </div>
             </div>
-          </div>
-          <div data-b data-j='<Tags count={9} />'>
-            <ul class="f tags">
-              <li>Supervised &amp; Unsupervised</li>
-              <li>Regression</li>
-              <li>Classification</li>
-              <li>Clustering</li>
-              <li>Decision Trees</li>
-              <li>Isolation Forest</li>
-              <li>Model Evaluation</li>
-              <li>Hyperparameter Tuning</li>
-              <li>Cross Validation</li>
-            </ul>
+            <div data-b data-j='<Tags count={9} />'>
+              <ul class="f tags">
+                <li>Supervised &amp; Unsupervised</li>
+                <li>Regression</li>
+                <li>Classification</li>
+                <li>Clustering</li>
+                <li>Decision Trees</li>
+                <li>Isolation Forest</li>
+                <li>Model Evaluation</li>
+                <li>Hyperparameter Tuning</li>
+                <li>Cross Validation</li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <div class="card skill-card" data-scat="data" data-reveal>
-          <div data-b data-j='<Skill.Analytics />'>
-            <div class="f skill-head">
-              <h3>Data Analytics &amp; Statistics</h3><span class="skill-badge">EDA / MATH</span>
+        <div class="skill-slot" data-px data-px-tier="near" data-px-y="16" data-px-mouse="-6" data-px-slot
+          data-px-enter="1">
+          <div class="card skill-card" data-scat="data" data-reveal>
+            <div data-b data-j='<Skill.Analytics />'>
+              <div class="f skill-head">
+                <h3>Data Analytics &amp; Statistics</h3><span class="skill-badge-px" data-px data-px-tier="near"
+                  data-px-y="8" data-px-mouse="-5"><span class="skill-badge">EDA / MATH</span></span>
+              </div>
             </div>
-          </div>
-          <div data-b data-j='<Tags count={8} />'>
-            <ul class="f tags">
-              <li>Data Cleaning</li>
-              <li>Data Wrangling</li>
-              <li>EDA</li>
-              <li>Statistical Analysis</li>
-              <li>Hypothesis Testing</li>
-              <li>Probability</li>
-              <li>Feature Engineering</li>
-              <li>Data Preprocessing</li>
-            </ul>
+            <div data-b data-j='<Tags count={8} />'>
+              <ul class="f tags">
+                <li>Data Cleaning</li>
+                <li>Data Wrangling</li>
+                <li>EDA</li>
+                <li>Statistical Analysis</li>
+                <li>Hypothesis Testing</li>
+                <li>Probability</li>
+                <li>Feature Engineering</li>
+                <li>Data Preprocessing</li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <div class="card skill-card" data-scat="data" data-reveal>
-          <div data-b data-j='<Skill.Python />'>
-            <div class="f skill-head">
-              <h3>Python Libraries</h3><span class="skill-badge">SCIENTIFIC</span>
+        <div class="skill-slot" data-px data-px-tier="near" data-px-y="-14" data-px-mouse="6" data-px-slot
+          data-px-enter="1">
+          <div class="card skill-card" data-scat="data" data-reveal>
+            <div data-b data-j='<Skill.Python />'>
+              <div class="f skill-head">
+                <h3>Python Libraries</h3><span class="skill-badge-px" data-px data-px-tier="near" data-px-y="-8"
+                  data-px-mouse="5"><span class="skill-badge">SCIENTIFIC</span></span>
+              </div>
             </div>
-          </div>
-          <div data-b data-j='<Tags count={7} />'>
-            <ul class="f tags">
-              <li>NumPy</li>
-              <li>Pandas</li>
-              <li>SciPy</li>
-              <li>Scikit-learn</li>
-              <li>Statsmodels</li>
-              <li>Prophet</li>
-              <li>XGBoost</li>
-            </ul>
+            <div data-b data-j='<Tags count={7} />'>
+              <ul class="f tags">
+                <li>NumPy</li>
+                <li>Pandas</li>
+                <li>SciPy</li>
+                <li>Scikit-learn</li>
+                <li>Statsmodels</li>
+                <li>Prophet</li>
+                <li>XGBoost</li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <div class="card skill-card" data-scat="data" data-reveal>
-          <div data-b data-j='<Skill.BI />'>
-            <div class="f skill-head">
-              <h3>Data Visualisation &amp; BI</h3><span class="skill-badge">DASHBOARDS</span>
+        <div class="skill-slot" data-px data-px-tier="near" data-px-y="16" data-px-mouse="-6" data-px-slot
+          data-px-enter="1">
+          <div class="card skill-card" data-scat="data" data-reveal>
+            <div data-b data-j='<Skill.BI />'>
+              <div class="f skill-head">
+                <h3>Data Visualisation &amp; BI</h3><span class="skill-badge-px" data-px data-px-tier="near"
+                  data-px-y="8" data-px-mouse="-5"><span class="skill-badge">DASHBOARDS</span></span>
+              </div>
             </div>
-          </div>
-          <div data-b data-j='<Tags count={5} />'>
-            <ul class="f tags">
-              <li>Streamlit</li>
-              <li>Microsoft Excel</li>
-              <li>Matplotlib</li>
-              <li>Power BI</li>
-              <li>Tableau</li>
-            </ul>
+            <div data-b data-j='<Tags count={5} />'>
+              <ul class="f tags">
+                <li>Streamlit</li>
+                <li>Microsoft Excel</li>
+                <li>Matplotlib</li>
+                <li>Power BI</li>
+                <li>Tableau</li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <div class="card skill-card" data-scat="bigdata" data-reveal>
-          <div data-b data-j='<Skill.BigData />'>
-            <div class="f skill-head">
-              <h3>Big Data Technologies</h3><span class="skill-badge">DISTRIBUTED</span>
+        <div class="skill-slot" data-px data-px-tier="near" data-px-y="-14" data-px-mouse="6" data-px-slot
+          data-px-enter="1">
+          <div class="card skill-card" data-scat="bigdata" data-reveal>
+            <div data-b data-j='<Skill.BigData />'>
+              <div class="f skill-head">
+                <h3>Big Data Technologies</h3><span class="skill-badge-px" data-px data-px-tier="near" data-px-y="-8"
+                  data-px-mouse="5"><span class="skill-badge">DISTRIBUTED</span></span>
+              </div>
             </div>
-          </div>
-          <div data-b data-j='<Tags count={8} />'>
-            <ul class="f tags">
-              <li>Hadoop</li>
-              <li>HDFS</li>
-              <li>MapReduce</li>
-              <li>Apache Hive</li>
-              <li>Apache HBase</li>
-              <li>Apache Pig</li>
-              <li>Apache Cassandra</li>
-              <li>Apache Spark</li>
-            </ul>
+            <div data-b data-j='<Tags count={8} />'>
+              <ul class="f tags">
+                <li>Hadoop</li>
+                <li>HDFS</li>
+                <li>MapReduce</li>
+                <li>Apache Hive</li>
+                <li>Apache HBase</li>
+                <li>Apache Pig</li>
+                <li>Apache Cassandra</li>
+                <li>Apache Spark</li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <div class="card skill-card" data-scat="bigdata" data-reveal>
-          <div data-b data-j='<Skill.Storage />'>
-            <div class="f skill-head">
-              <h3>Databases &amp; Vector Stores</h3><span class="skill-badge">STORAGE</span>
+        <div class="skill-slot" data-px data-px-tier="near" data-px-y="16" data-px-mouse="-6" data-px-slot
+          data-px-enter="1">
+          <div class="card skill-card" data-scat="bigdata" data-reveal>
+            <div data-b data-j='<Skill.Storage />'>
+              <div class="f skill-head">
+                <h3>Databases &amp; Vector Stores</h3><span class="skill-badge-px" data-px data-px-tier="near"
+                  data-px-y="8" data-px-mouse="-5"><span class="skill-badge">STORAGE</span></span>
+              </div>
             </div>
-          </div>
-          <div data-b data-j='<Tags count={7} />'>
-            <ul class="f tags">
-              <li>MySQL</li>
-              <li>SQLite</li>
-              <li>Oracle</li>
-              <li>Neo4j</li>
-              <li>ChromaDB</li>
-              <li>Vector Databases</li>
-              <li>Query Optimisation</li>
-            </ul>
+            <div data-b data-j='<Tags count={7} />'>
+              <ul class="f tags">
+                <li>MySQL</li>
+                <li>SQLite</li>
+                <li>Oracle</li>
+                <li>Neo4j</li>
+                <li>ChromaDB</li>
+                <li>Vector Databases</li>
+                <li>Query Optimisation</li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <div class="card skill-card" data-scat="eng data" data-reveal>
-          <div data-b data-j='<Skill.Languages />'>
-            <div class="f skill-head">
-              <h3>Programming Languages</h3><span class="skill-badge">CORE</span>
+        <div class="skill-slot" data-px data-px-tier="near" data-px-y="-14" data-px-mouse="6" data-px-slot
+          data-px-enter="1">
+          <div class="card skill-card" data-scat="eng data" data-reveal>
+            <div data-b data-j='<Skill.Languages />'>
+              <div class="f skill-head">
+                <h3>Programming Languages</h3><span class="skill-badge-px" data-px data-px-tier="near" data-px-y="-8"
+                  data-px-mouse="5"><span class="skill-badge">CORE</span></span>
+              </div>
             </div>
-          </div>
-          <div data-b data-j='<Tags count={5} />'>
-            <ul class="f tags">
-              <li>Python</li>
-              <li>SQL</li>
-              <li>R</li>
-              <li>PHP</li>
-              <li>Kotlin</li>
-            </ul>
+            <div data-b data-j='<Tags count={5} />'>
+              <ul class="f tags">
+                <li>Python</li>
+                <li>SQL</li>
+                <li>R</li>
+                <li>PHP</li>
+                <li>Kotlin</li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <div class="card skill-card" data-scat="eng" data-reveal>
-          <div data-b data-j='<Skill.Delivery />'>
-            <div class="f skill-head">
-              <h3>Apps, Web &amp; Automation</h3><span class="skill-badge">DELIVERY</span>
+        <div class="skill-slot" data-px data-px-tier="near" data-px-y="16" data-px-mouse="-6" data-px-slot
+          data-px-enter="1">
+          <div class="card skill-card" data-scat="eng" data-reveal>
+            <div data-b data-j='<Skill.Delivery />'>
+              <div class="f skill-head">
+                <h3>Apps, Web &amp; Automation</h3><span class="skill-badge-px" data-px data-px-tier="near"
+                  data-px-y="8" data-px-mouse="-5"><span class="skill-badge">DELIVERY</span></span>
+              </div>
             </div>
-          </div>
-          <div data-b data-j='<Tags count={6} />'>
-            <ul class="f tags">
-              <li>Jetpack Compose</li>
-              <li>Firebase</li>
-              <li>Room</li>
-              <li>VS Code Extension</li>
-              <li>Excel VBA</li>
-              <li>n8n (learning)</li>
-            </ul>
+            <div data-b data-j='<Tags count={6} />'>
+              <ul class="f tags">
+                <li>Jetpack Compose</li>
+                <li>Firebase</li>
+                <li>Room</li>
+                <li>VS Code Extension</li>
+                <li>Excel VBA</li>
+                <li>n8n (learning)</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -3609,15 +3708,29 @@
 
   <section id="education" class="band-section">
     <div class="sec-deco" aria-hidden="true">
-      <span class="sec-watermark" data-px data-px-y="86">03</span>
-      <span class="sec-orb"
-        style="bottom:8%;right:-4%;width:300px;aspect-ratio:1;background:radial-gradient(circle,rgba(56,211,159,.2),transparent 68%)"
-        data-px data-px-y="-60"></span>
+      <span class="sec-watermark" data-px data-px-tier="far" data-px-y="130" data-px-x="-42" data-px-scale="0.08"
+        data-px-mouse="8">03</span>
+      <svg class="edu-ring" viewBox="0 0 300 300" fill="none" data-px data-px-tier="mid" data-px-y="80"
+        data-px-rotate="44" data-px-mouse="-16">
+        <circle cx="150" cy="150" r="134" stroke="rgba(47,102,208,.28)" stroke-width="1.4" stroke-dasharray="5 7" />
+        <circle cx="150" cy="150" r="92" stroke="rgba(36,162,120,.30)" stroke-width="1.3" />
+        <circle cx="284" cy="150" r="4.5" fill="#24a278" fill-opacity=".55" />
+      </svg>
+      <svg class="edu-ring-right" viewBox="0 0 280 280" fill="none" data-px data-px-tier="mid" data-px-y="-80"
+        data-px-rotate="-44" data-px-mouse="16">
+        <circle cx="140" cy="140" r="122" stroke="rgba(47,102,208,.26)" stroke-width="1.3" stroke-dasharray="6 8" />
+        <circle cx="140" cy="140" r="82" stroke="rgba(36,162,120,.26)" stroke-width="1.2" />
+        <circle cx="18" cy="140" r="4" fill="#2f66d0" fill-opacity=".55" />
+      </svg>
+      <span class="px-glyph" style="top:22%;right:14%" data-px data-px-tier="mid" data-px-y="-84" data-px-x="22"
+        data-px-rotate="-8" data-px-mouse="18">8.59 // M.SC. DATA SCIENCE</span>
+      <span class="px-glyph" style="bottom:14%;left:14%" data-px data-px-tier="mid" data-px-y="84" data-px-x="-22"
+        data-px-rotate="8" data-px-mouse="-18">PMCS · STATS · ANALYTICS</span>
     </div>
 
     <div class="container">
       <div class="sec-top">
-        <div data-px data-px-y="-10">
+        <div data-px data-px-tier="near" data-px-y="-16">
           <div class="sec-kicker" data-b data-j='<Kicker>03</Kicker>'><span class="f">03 // Background</span></div>
           <h2 data-b data-j="<Section.Title>Education</Section.Title>"><span class="f">Education</span></h2>
         </div>
@@ -3631,7 +3744,7 @@
         </div>
 
         <div class="edu-cards">
-          <div class="edu-row" data-px data-px-y="-12">
+          <div class="edu-row" data-px data-px-tier="near" data-px-y="-18" data-px-slot data-px-enter="1">
             <span class="edu-node" aria-hidden="true"></span>
             <div class="card edu-card" data-reveal>
               <h3 data-b data-j='<Edu.Degree>M.Sc. Data Science</Edu.Degree>'><span class="f">Master of Science (M.Sc.)
@@ -3647,7 +3760,7 @@
             </div>
           </div>
 
-          <div class="edu-row" data-px data-px-y="8">
+          <div class="edu-row" data-px data-px-tier="near" data-px-y="4" data-px-slot data-px-enter="1">
             <span class="edu-node" aria-hidden="true"></span>
             <div class="card edu-card" data-reveal>
               <h3 data-b data-j='<Edu.Degree>B.Sc. PMCS</Edu.Degree>'><span class="f">Bachelor of Science (B.Sc.) —
@@ -3656,7 +3769,7 @@
                   Pavagada</span></p>
             </div>
           </div>
-          </div>
+
         </div>
       </div>
     </div>
@@ -3664,20 +3777,39 @@
 
   <footer id="contact" class="foot-horizon">
     <div class="foot-deco" aria-hidden="true">
-      <div class="foot-orb-1" data-px data-px-y="-75"></div>
-      <div class="foot-orb-2" data-px data-px-y="60"></div>
-      <span class="foot-watermark" data-px data-px-y="-52">04</span>
-      <svg class="foot-arcs" viewBox="0 0 1440 460" fill="none" preserveAspectRatio="xMidYMid slice" data-px
-        data-px-y="48">
-        <path d="M-80 410C220 260 560 220 880 310C1140 385 1320 250 1520 180" stroke="rgba(143,179,248,.16)"
-          stroke-width="1.3" />
-        <path d="M-40 450C280 315 620 275 940 365C1190 435 1360 310 1540 245" stroke="rgba(56,211,159,.16)"
-          stroke-width="1.2" stroke-dasharray="5 7" />
+      <span class="foot-watermark" data-px data-px-tier="far" data-px-y="96" data-px-x="-42" data-px-scale="0.08"
+        data-px-mouse="8">04</span>
+      <svg class="foot-ring" viewBox="0 0 320 320" fill="none" data-px data-px-tier="mid" data-px-y="-80"
+        data-px-rotate="44" data-px-mouse="16">
+        <circle cx="160" cy="160" r="144" stroke="rgba(143,179,248,.28)" stroke-width="1.3" stroke-dasharray="6 8" />
+        <circle cx="160" cy="160" r="98" stroke="rgba(56,211,159,.30)" stroke-width="1.2" />
+        <circle cx="304" cy="160" r="4.5" fill="#38d39f" />
       </svg>
+      <svg class="foot-stars" viewBox="0 0 1440 460" fill="none" preserveAspectRatio="xMidYMid slice" data-px
+        data-px-tier="mid" data-px-y="-72" data-px-x="22" data-px-mouse="-16">
+        <path d="M180 120L320 75L470 155M960 90L1120 165L1280 95" stroke="rgba(143,179,248,.2)" stroke-width="1.1"
+          stroke-dasharray="4 6" />
+        <circle cx="180" cy="120" r="3" fill="#8fb3f8" />
+        <circle cx="320" cy="75" r="4" fill="#38d39f" />
+        <circle cx="470" cy="155" r="2.5" fill="#8fb3f8" />
+        <circle cx="710" cy="68" r="3" fill="#8fb3f8" />
+        <circle cx="960" cy="90" r="3.5" fill="#38d39f" />
+        <circle cx="1120" cy="165" r="4" fill="#8fb3f8" />
+        <circle cx="1280" cy="95" r="3" fill="#38d39f" />
+      </svg>
+      <svg class="foot-arcs" viewBox="0 0 1440 460" fill="none" preserveAspectRatio="xMidYMid slice" data-px
+        data-px-tier="mid" data-px-y="76" data-px-scale="0.04">
+        <path d="M-80 410C220 260 560 220 880 310C1140 385 1320 250 1520 180" stroke="rgba(143,179,248,.28)"
+          stroke-width="1.5" />
+        <path d="M-40 450C280 315 620 275 940 365C1190 435 1360 310 1540 245" stroke="rgba(56,211,159,.28)"
+          stroke-width="1.4" stroke-dasharray="5 7" />
+      </svg>
+      <span class="px-glyph px-glyph-dark" style="top:24%;right:18%" data-px data-px-tier="mid" data-px-y="-82"
+        data-px-x="-22" data-px-rotate="-8" data-px-mouse="18">OPEN TO APPLIED AI &amp; DS</span>
     </div>
 
     <div class="container foot-inner">
-      <div data-px data-px-y="-16">
+      <div data-px data-px-tier="near" data-px-y="-18">
         <div class="sec-kicker" data-b data-j='<Kicker>04</Kicker>'><span class="f">04 // Next Chapter</span></div>
         <h2 data-b data-j="<Section.Title>Let’s talk</Section.Title>"><span class="f">Let’s talk</span></h2>
         <p class="lede" data-b data-j="<Contact.Copy />"><span class="f">Open to graduate &amp; early-career roles in
@@ -3685,53 +3817,62 @@
             sustainability, and software teams.</span></p>
 
         <div class="emoji-dock">
-          <button class="emoji-card" type="button" data-open-mail aria-label="Open interactive mail letter composer"
-            data-b data-j='<Contact.Mail />'>
-            <span class="f">
-              <span class="emoji-orb is-mail" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none">
-                  <rect x="2" y="4" width="20" height="16" rx="3" stroke="currentColor" stroke-width="1.9" />
-                  <path d="M3 6.5 12 13l9-6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg></span>
-              <span class="emoji-meta">
-                <strong>Mail</strong>
-                <span>Open interactive letter ↗</span>
+          <div class="dock-slot" data-px data-px-tier="near" data-px-y="-14" data-px-mouse="8" data-px-slot
+            data-px-enter="1">
+            <button class="emoji-card" type="button" data-open-mail aria-label="Open interactive mail letter composer"
+              data-b data-j='<Contact.Mail />'>
+              <span class="f">
+                <span class="emoji-orb is-mail" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none">
+                    <rect x="2" y="4" width="20" height="16" rx="3" stroke="currentColor" stroke-width="1.9" />
+                    <path d="M3 6.5 12 13l9-6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg></span>
+                <span class="emoji-meta">
+                  <strong>Mail</strong>
+                  <span>Open interactive letter ↗</span>
+                </span>
               </span>
-            </span>
-          </button>
+            </button>
+          </div>
 
-          <a class="emoji-card" href="https://github.com/chandrashekharb369" target="_blank" rel="noopener"
-            aria-label="Open GitHub profile" data-b data-j='<Contact.GitHub />'>
-            <span class="f">
-              <span class="emoji-orb is-github" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"
-                  fill="currentColor">
-                  <path
-                    d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.31 3.44 9.81 8.21 11.4.6.11.82-.26.82-.58 0-.29-.01-1.05-.02-2.06-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.9-.01 3.29 0 .32.22.7.82.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5Z" />
-                </svg></span>
-              <span class="emoji-meta">
-                <strong>GitHub</strong>
-                <span>Explore code &amp; projects ↗</span>
+          <div class="dock-slot" data-px data-px-tier="near" data-px-y="12" data-px-mouse="-8" data-px-slot
+            data-px-enter="1">
+            <a class="emoji-card" href="https://github.com/chandrashekharb369" target="_blank" rel="noopener"
+              aria-label="Open GitHub profile" data-b data-j='<Contact.GitHub />'>
+              <span class="f">
+                <span class="emoji-orb is-github" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"
+                    fill="currentColor">
+                    <path
+                      d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.31 3.44 9.81 8.21 11.4.6.11.82-.26.82-.58 0-.29-.01-1.05-.02-2.06-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.9-.01 3.29 0 .32.22.7.82.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5Z" />
+                  </svg></span>
+                <span class="emoji-meta">
+                  <strong>GitHub</strong>
+                  <span>Explore code &amp; projects ↗</span>
+                </span>
               </span>
-            </span>
-          </a>
+            </a>
+          </div>
 
-          <a class="emoji-card" href="https://www.linkedin.com/in/chandrashekharb369" target="_blank" rel="noopener"
-            aria-label="Open LinkedIn profile" data-b data-j='<Contact.LinkedIn />'>
-            <span class="f">
-              <span class="emoji-orb is-linkedin" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"
-                  fill="currentColor">
-                  <path
-                    d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z" />
-                </svg></span>
-              <span class="emoji-meta">
-                <strong>LinkedIn</strong>
-                <span>Connect professionally ↗</span>
+          <div class="dock-slot" data-px data-px-tier="near" data-px-y="-14" data-px-mouse="8" data-px-slot
+            data-px-enter="1">
+            <a class="emoji-card" href="https://www.linkedin.com/in/chandrashekharb369" target="_blank" rel="noopener"
+              aria-label="Open LinkedIn profile" data-b data-j='<Contact.LinkedIn />'>
+              <span class="f">
+                <span class="emoji-orb is-linkedin" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"
+                    fill="currentColor">
+                    <path
+                      d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z" />
+                  </svg></span>
+                <span class="emoji-meta">
+                  <strong>LinkedIn</strong>
+                  <span>Connect professionally ↗</span>
+                </span>
               </span>
-            </span>
-          </a>
+            </a>
+          </div>
         </div>
 
-        <div class="row">
+        <div class="row" data-px data-px-tier="near" data-px-y="10" data-px-slot>
           <button class="btn" type="button" data-open-mail data-b data-j='<Button.SendMail />'><span class="f"><svg
                 class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <rect x="2" y="4" width="20" height="16" rx="3" stroke="currentColor" stroke-width="1.9" />
@@ -3836,7 +3977,8 @@
         <div class="sent-icon" aria-hidden="true">✈️</div>
         <h3 style="margin-bottom:8px">Paper plane launched!</h3>
         <p style="color:var(--mute);font-size:15px;margin-bottom:18px">Your message to
-          <strong>chandrashekharb2001@gmail.com</strong> is folded and ready.</p>
+          <strong>chandrashekharb2001@gmail.com</strong> is folded and ready.
+        </p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
           <a class="btn" id="mailto-fallback" href="mailto:chandrashekharb2001@gmail.com">Open Mail App ↗</a>
           <button class="btn g" type="button" id="mail-reset-btn">Write another</button>
@@ -4016,8 +4158,12 @@
             li.classList.toggle('is-dim', Boolean(q && !m));
             if (m) anyMatch = true;
           });
-          card.classList.toggle('is-hidden', !catOk || (Boolean(q) && !anyMatch && !card.querySelector('h3').textContent.toLowerCase().includes(q)));
+          const hidden = !catOk || (Boolean(q) && !anyMatch && !card.querySelector('h3').textContent.toLowerCase().includes(q));
+          const slot = card.closest('.skill-slot');
+          if (slot) slot.classList.toggle('is-hidden', hidden);
+          card.classList.toggle('is-hidden', hidden);
         });
+        window.dispatchEvent(new Event('resize'));
       };
       skillFilterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
@@ -4257,7 +4403,7 @@
       // Interactive User Cursor Effects across ALL Cards, Portrait, Controls, Pills & Text
       if (!reducedMotion && matchMedia('(hover: hover) and (pointer: fine)').matches) {
         const hvPlinth = document.querySelector('.hv-plinth');
-        document.querySelectorAll('.card, .metric-pill, .emoji-card, .hv-portrait-frame').forEach(box => {
+        document.querySelectorAll('.card, .emoji-card, .hv-portrait-frame, .hv-cgpa-card').forEach(box => {
           const isFlagship = box.classList.contains('card-flagship');
           const isTile = !box.classList.contains('card');
           const maxTilt = isFlagship ? 1.1 : isTile ? 3.2 : 2.3;
@@ -4322,7 +4468,7 @@
           const updateHaloMode = target => {
             if (!(target instanceof Element)) return;
             const isInter = Boolean(target.closest('a,button,input,textarea,[role="tab"],.emoji-card'));
-            const isPill = !isInter && Boolean(target.closest('.tags li,.stat-chip,.metric-pill,.edu-meta,.skill-badge,.hv-node,.hv-chip,.hv-chip-forecast,.kinetic-track span,.hv-portrait-frame'));
+            const isPill = !isInter && Boolean(target.closest('.tags li,.stat-chip,.edu-meta,.skill-badge,.hv-cgpa-card,.hv-chip-forecast,.kinetic-track span,.hv-portrait-frame'));
             const isTxt = !isInter && !isPill && Boolean(target.closest('h1,h2,h3,p,.role,.sec-kicker,.more li,.edu-sub,.colophon span'));
             pointerHalo.classList.toggle('is-interactive', isInter);
             pointerHalo.classList.toggle('is-pill', isPill);
@@ -4357,11 +4503,16 @@
         const scrollCue = document.getElementById('scroll-cue');
         const eduSection = document.getElementById('education');
         const eduSpineFill = document.getElementById('edu-spine-fill');
+        const paMesh = document.querySelector('#page-ambient .pa-mesh');
+        const paGrid = document.querySelector('#page-ambient .pa-grid');
+        const paCurves = document.querySelector('#page-ambient .pa-curves');
+        let lastPaM = '', lastPaG = '', lastPaC = '';
         const items = pxNodes.map(el => ({
           el, y: parseFloat(el.dataset.pxY || '0'), x: parseFloat(el.dataset.pxX || '0'),
           scale: parseFloat(el.dataset.pxScale || '0'), rot: parseFloat(el.dataset.pxRotate || '0'),
-          mouse: parseFloat(el.dataset.pxMouse || '0'), anchor: el.dataset.pxAnchor || 'center',
-          top: 0, height: 0, lastTransform: ''
+          mouse: parseFloat(el.dataset.pxMouse || '0'), skew: parseFloat(el.dataset.pxSkew || '0'),
+          isSlot: el.hasAttribute('data-px-slot'), enter: el.hasAttribute('data-px-enter'),
+          anchor: el.dataset.pxAnchor || 'center', top: 0, height: 0, lastTransform: ''
         }));
         let eduTop = 0, eduHeight = 1, maxScroll = 1, vw = window.innerWidth, vh = window.innerHeight;
         const measure = () => {
@@ -4376,16 +4527,19 @@
           if (eduSection) { const er = eduSection.getBoundingClientRect(); eduTop = er.top + window.scrollY; eduHeight = Math.max(1, er.height); }
         };
 
-        let curScroll = window.scrollY, rafId = 0;
+        let curScroll = window.scrollY, vel = 0, rafId = 0;
         const renderParallax = () => {
           const targetScroll = window.scrollY;
-          curScroll += (targetScroll - curScroll) * 0.16;
-          curMouseX += (targetMouseX - curMouseX) * 0.1;
-          curMouseY += (targetMouseY - curMouseY) * 0.1;
-          const settled = Math.abs(targetScroll - curScroll) < 0.15 && Math.abs(targetMouseX - curMouseX) < 0.002 && Math.abs(targetMouseY - curMouseY) < 0.002;
-          if (settled) { curScroll = targetScroll; curMouseX = targetMouseX; curMouseY = targetMouseY; }
+          curScroll += (targetScroll - curScroll) * 0.115;
+          curMouseX += (targetMouseX - curMouseX) * 0.085;
+          curMouseY += (targetMouseY - curMouseY) * 0.085;
+          const targetVel = Math.max(-28, Math.min(28, (targetScroll - curScroll) * 0.22));
+          vel += (targetVel - vel) * 0.22;
+          const settled = Math.abs(targetScroll - curScroll) < 0.14 && Math.abs(vel) < 0.04 && Math.abs(targetMouseX - curMouseX) < 0.002 && Math.abs(targetMouseY - curMouseY) < 0.002;
+          if (settled) { curScroll = targetScroll; curMouseX = targetMouseX; curMouseY = targetMouseY; vel = 0; }
 
-          const amp = vw < 640 ? 0.34 : vw < 960 ? 0.65 : 1;
+          const amp = vw < 640 ? 0.34 : vw < 960 ? 0.68 : 1;
+          const slotDamp = vw <= 960 ? 0.35 : 1;
           const ratio = Math.max(0, Math.min(1, curScroll / maxScroll));
           if (progressBar) progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
           if (depthReadout) depthReadout.textContent = String(Math.round(ratio * 100)).padStart(2, '0') + '%';
@@ -4395,16 +4549,47 @@
             const ep = Math.max(0, Math.min(1, (curScroll - start) / Math.max(1, end - start)));
             eduSpineFill.style.transform = `scaleY(${ep.toFixed(4)})`;
           }
+          if (paMesh) {
+            const tfM = `translate3d(${(-curMouseX * 14 * amp).toFixed(2)}px,${(-ratio * Math.max(220, vh * 0.34) - curMouseY * 12 * amp).toFixed(2)}px,0) scale(${(1 + ratio * 0.05).toFixed(4)})`;
+            if (tfM !== lastPaM) { paMesh.style.transform = tfM; lastPaM = tfM; }
+          }
+          if (paGrid) {
+            const tfG = `translate3d(${(curMouseX * 8 * amp).toFixed(2)}px,${(-ratio * 190 + curMouseY * 6 * amp).toFixed(2)}px,0)`;
+            if (tfG !== lastPaG) { paGrid.style.transform = tfG; lastPaG = tfG; }
+          }
+          if (paCurves) {
+            const tfC = `translate3d(${(-curMouseX * 18 * amp).toFixed(2)}px,${(-ratio * Math.max(280, vh * 0.42) - curMouseY * 14 * amp).toFixed(2)}px,0)`;
+            if (tfC !== lastPaC) { paCurves.style.transform = tfC; lastPaC = tfC; }
+          }
+          const cullMargin = vh * 0.85;
           for (let i = 0; i < items.length; i++) {
             const it = items[i];
+            if (it.height === 0 && it.isSlot) continue;
+            const nearView = it.anchor === 'top'
+              ? curScroll < vh * 1.7
+              : (it.top + it.height + cullMargin > curScroll && it.top - cullMargin < curScroll + vh);
+            if (!nearView) continue;
             const p = it.anchor === 'top'
-              ? Math.max(0, Math.min(1.4, curScroll / Math.max(vh * 0.88, 500)))
-              : Math.max(-1.25, Math.min(1.25, (curScroll + vh * 0.5 - (it.top + it.height * 0.5)) / (vh * 0.58 + it.height * 0.5)));
-            const tx = it.x * p * amp + it.mouse * curMouseX * amp;
-            const ty = it.y * p * amp + it.mouse * curMouseY * 0.72 * amp;
+              ? Math.max(0, Math.min(1.45, curScroll / Math.max(vh * 0.88, 500)))
+              : Math.max(-1.28, Math.min(1.28, (curScroll + vh * 0.5 - (it.top + it.height * 0.5)) / (vh * 0.56 + it.height * 0.5)));
+            const effAmp = it.isSlot ? amp * slotDamp : amp;
+            let enterY = 0, enterScale = 0;
+            if (it.enter) {
+              const enterRaw = Math.max(0, Math.min(1, (curScroll + vh * 0.96 - it.top) / Math.max(180, vh * 0.56)));
+              const enterEase = 1 - Math.pow(1 - enterRaw, 3);
+              enterY = (1 - enterEase) * 26 * effAmp;
+              enterScale = (1 - enterEase) * -0.022 * effAmp;
+            }
+            const tx = it.x * p * effAmp + it.mouse * curMouseX * effAmp;
+            const ty = it.y * p * effAmp + it.mouse * curMouseY * 0.72 * effAmp + enterY;
             let tf = `translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0)`;
-            if (it.scale) tf += ` scale(${(1 + it.scale * p * amp).toFixed(4)})`;
-            if (it.rot) tf += ` rotate(${(it.rot * p * amp).toFixed(2)}deg)`;
+            const sc = it.scale * p * effAmp + enterScale;
+            if (sc) tf += ` scale(${(1 + sc).toFixed(4)})`;
+            if (it.rot) tf += ` rotate(${(it.rot * p * effAmp).toFixed(2)}deg)`;
+            if (it.skew) {
+              const sk = Math.max(-5, Math.min(5, it.skew * (vel * 0.16 + curMouseX * 0.45) * effAmp));
+              tf += ` skewX(${sk.toFixed(2)}deg)`;
+            }
             if (tf !== it.lastTransform) { it.el.style.transform = tf; it.lastTransform = tf; }
           }
           if (!settled) rafId = requestAnimationFrame(renderParallax);
